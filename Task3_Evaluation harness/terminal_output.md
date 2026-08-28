@@ -1,6 +1,4 @@
-# Expected Terminal Output
-
-The transcript below is a representative successful run. Timestamps and durations vary by machine, model, and network. The final tables and exit status are the expected results after the target projects are configured correctly.
+# Terminal Output
 
 ## Command
 
