@@ -6,9 +6,6 @@ executive summary, verifiably-quoted open risks, and recommended talking
 points — in seconds instead of the 30+ minutes TAMs currently spend
 piecing this together by hand.
 
-> See also: [`TASK4_DESIGN_NOTE.md`](./TASK4_DESIGN_NOTE.md) for failure
-> modes, the latency/quality trade-off, data sensitivity, and scaling.
-
 ---
 
 ## 1. Approach
@@ -203,6 +200,8 @@ python main.py --account-id ACC-3847 --no-cache     # force a fresh LLM call
 ```
 
 ### Streamlit UI
+
+![Account Health Demo](output_images/streamlit-streamlit_app-2026-08-28-08-34-22.gif)
 
 ## 8. File layout
 
