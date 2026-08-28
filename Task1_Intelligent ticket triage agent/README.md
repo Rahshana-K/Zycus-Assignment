@@ -327,6 +327,21 @@ result = pipeline.run({
 })
 print(result.model_dump_json(indent=2))
 ```
+### Output streaming:
+
+<img src="output_images/T1_op1.png" alt="Ticket Triage Result" width="800">
+
+### Classification:
+
+<img src="output_images/T1_op4.png" alt="Ticket Triage Result" width="800">
+
+### KB retrieval
+
+<img src="output_images/T1_op2.png" alt="Ticket Triage Result" width="800">
+
+### Routing and Draft generation
+
+<img src="output_images/T1_op3.png" alt="Ticket Triage Result" width="800">
 
 ### API endpoints
 
@@ -335,17 +350,10 @@ print(result.model_dump_json(indent=2))
 | `GET` | `/health` | Checks whether the API is running | None | `{"status": "ok"}` |
 | `POST` | `/triage` | Complete pipeline : Classifies, routes, and drafts a response for a support ticket | JSON ticket data with `body` required | `TriageResult` JSON |
 
-### `/triage` Request Example
+### API output 
 
-```json
-{
-  "subject": "Unable to connect DataBridge Pro to Connectors",
-  "body": "The connection fails whenever I try to sync data.",
-  "company": "Example Corp",
-  "plan_tier": "Business",
-  "product": "DataBridge Pro"
-}
-```
+<img src="output_images/T1_op5.png" alt="Ticket Triage Result" >
+<img src="output_images/T1_op6.png" alt="Ticket Triage Result">
 
 
 
