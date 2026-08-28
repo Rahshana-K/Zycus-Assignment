@@ -16,7 +16,7 @@ and architecture notes.
 
 | # | Project | What it does | Details |
 |---|---|---|---|
-| 1 | **Ticket Triage Agent** | Classifies an incoming support ticket into product area, issue category, and urgency (P1–P4) with reasoning; matches it against the knowledge base; recommends a responder team and drafts a first-response message. Callable as a Python function or FastAPI endpoint. | [`task1_intelligent_ticket_triage_agent/README.md`]([View Task 1 README](Task1_Intelligent%20ticket%20triage%20agent/README.md)) |
+| 1 | **Ticket Triage Agent** | Classifies an incoming support ticket into product area, issue category, and urgency (P1–P4) with reasoning; matches it against the knowledge base; recommends a responder team and drafts a first-response message. Callable as a Python function or FastAPI endpoint. | ([`task1_intelligent_ticket_triage_agent/README.md`](Task1_Intelligent%20ticket%20triage%20agent/README.md)) |
 | 2 | **TAM Account Health Summariser** | Turns retrieved account + ticket data into a 3-section QBR-ready brief (executive summary, verbatim-quoted risks, talking points), with deterministic, re-verified quotes. | [`task2_TAM_account_health_summariser/README.md`](Task2_TAM%20account%20health%20summariser/README.md) |
 | 3 | **Evaluation Harness** | Independent, rule + LLM-judge quality gate that runs both systems above against defined test cases (including adversarial ones) and produces pass/fail reports. | [`task3_evaluation_harness/README.md`](Task3_Evaluation%20harness/README.md) |
 
@@ -162,7 +162,7 @@ or **LM Studio** (local/offline), FastAPI (Task 1 REST option), Streamlit
 
 Computer Science and Business Systems graduate with an interest in Software Engineering, Data, and AI/ML systems.
 
-* LinkedIn: [https://www.linkedin.com/in/rahshana-kannan/](#https://www.linkedin.com/in/rahshana-kannan/)
+* LinkedIn:  [Rahshana K](https://www.linkedin.com/in/rahshana-kannan/)
 
 ---
 Happy Learning :)
