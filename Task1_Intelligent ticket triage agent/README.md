@@ -245,8 +245,7 @@ python run_batch.py --tickets data/tickets.json  # bulk processing
 # or
 python -c "from app.triage import TriagePipeline; \
 print(TriagePipeline().run({'subject':'test','body':'test'}).model_dump_json(indent=2))"
-# or
-streamlit run streamlit_app.py    #Streamlit UI
+
 
 ```
 
@@ -348,7 +347,7 @@ print(result.model_dump_json(indent=2))
 }
 ```
 
-### Streamlit UI
+
 
 
 ## 8. Key Decisions & Outcomes
