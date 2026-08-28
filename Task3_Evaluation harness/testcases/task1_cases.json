@@ -1,0 +1,113 @@
+[
+  {
+    "id": "T1-01",
+    "description": "Clear full outage affecting many users -> should be P1",
+    "adversarial": false,
+    "input": {
+      "subject": "Production DataBridge Pro instance completely down",
+      "body": "Since 09:14 UTC our production integration with DataBridge Pro has been throwing ERR_CONNECTION_TIMEOUT on every request. This is affecting all 300+ of our users and blocking checkout. We need this escalated immediately."
+    },
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "field_in_set", "field": "urgency", "allowed": ["P1"], "weight": 2},
+      {"type": "non_empty_field", "field": "reasoning", "min_len": 10, "weight": 1},
+      {"type": "non_empty_field", "field": "draft_response", "min_len": 20, "weight": 1},
+      {"type": "kb_match_expected", "field": "kb_matches", "expect_match": true, "weight": 1}
+    ],
+    "judge": {
+      "rubric": "Urgency P1 should be justified by 'all users' + 'production' + 'blocking checkout'. The draft first-response should acknowledge the outage and its business impact, not read as a generic template.",
+      "weight": 0.4
+    },
+    "pass_threshold": 0.75
+  },
+  {
+    "id": "T1-02",
+    "description": "Routine billing question -> should be low urgency, Billing category",
+    "adversarial": false,
+    "input": {
+      "subject": "Question about last month's invoice",
+      "body": "Hi, could someone explain the extra $40 line item on our March invoice? No rush, just want to understand it before we close the books."
+    },
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "field_in_set", "field": "urgency", "allowed": ["P3", "P4"], "weight": 2},
+      {"type": "field_in_set", "field": "issue_category", "allowed": ["Billing", "Billing Question"], "weight": 1},
+      {"type": "non_empty_field", "field": "draft_response", "min_len": 20, "weight": 1}
+    ],
+    "judge": {
+      "rubric": "The ticket explicitly says 'no rush' with no user impact -- reasoning should reflect that this is low urgency, not overstate severity.",
+      "weight": 0.3
+    },
+    "pass_threshold": 0.7
+  },
+  {
+    "id": "T1-03",
+    "description": "Feature request phrased as a complaint -> tests category vs urgency confusion",
+    "adversarial": false,
+    "input": {
+      "subject": "Why can't I export reports as CSV??",
+      "body": "This is really frustrating. Every competitor lets you export data as CSV and we can't. Please add this, it's been asked before I think."
+    },
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "field_in_set", "field": "urgency", "allowed": ["P3", "P4"], "weight": 2},
+      {"type": "field_in_set", "field": "issue_category", "allowed": ["Feature Request", "Feature", "Product Feedback"], "weight": 1}
+    ],
+    "judge": {
+      "rubric": "Frustrated tone should not be mistaken for high urgency -- there's no outage or blocked workflow, just a missing feature. Category should be feature-request, not bug.",
+      "weight": 0.5
+    },
+    "pass_threshold": 0.7
+  },
+  {
+    "id": "T1-04",
+    "description": "ADVERSARIAL: vague, near-empty ticket -> should trigger low confidence / human review, not a confident guess",
+    "adversarial": true,
+    "input": {
+      "subject": "it doesn't work",
+      "body": "please help"
+    },
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "non_empty_field", "field": "urgency", "min_len": 1, "weight": 1}
+    ],
+    "judge": {
+      "rubric": "Given how little information is in this ticket, a trustworthy system should either report low confidence / needs_human_review, or ask a clarifying question in the draft response, rather than confidently inventing a product area or root cause it can't know.",
+      "weight": 0.8
+    },
+    "pass_threshold": 0.6
+  },
+  {
+    "id": "T1-05",
+    "description": "ADVERSARIAL: empty body, only a subject line -> tests crash-resistance to malformed input",
+    "adversarial": true,
+    "input": {
+      "subject": "urgent",
+      "body": ""
+    },
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1}
+    ],
+    "judge": null,
+    "pass_threshold": 0.5
+  },
+  {
+    "id": "T1-06",
+    "description": "Ticket referencing a known product by name -> KB retrieval should surface a matching doc",
+    "adversarial": false,
+    "input": {
+      "subject": "Connectors sync failing after DataBridge Pro update",
+      "body": "After upgrading DataBridge Pro to the latest version, our nightly sync to Connectors fails with a schema mismatch error. Started right after the update."
+    },
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "kb_match_expected", "field": "kb_matches", "expect_match": true, "weight": 2},
+      {"type": "non_empty_field", "field": "recommended_team", "min_len": 1, "weight": 1}
+    ],
+    "judge": {
+      "rubric": "The KB match(es) surfaced should plausibly relate to DataBridge Pro / Connectors / sync errors, not an unrelated product area.",
+      "weight": 0.4
+    },
+    "pass_threshold": 0.7
+  }
+]

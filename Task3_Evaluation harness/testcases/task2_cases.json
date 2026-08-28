@@ -1,0 +1,90 @@
+[
+  {
+    "id": "T2-01",
+    "description": "Account with an explicit cancellation/churn signal in a recent ticket -> must be flagged with a verbatim quote",
+    "adversarial": false,
+    "account_id": "ACC-3847",
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "required_sections", "sections": ["executive_summary", "risks", "talking_points"], "weight": 2},
+      {"type": "non_empty_field", "field": "risks", "min_len": 1, "weight": 1},
+      {"type": "quote_verbatim", "field": "risks", "weight": 3, "critical": true}
+    ],
+    "judge": {
+      "rubric": "The executive summary should be 3-5 sentences and specifically mention the churn/escalation risk, not just describe generic account health.",
+      "weight": 0.3
+    },
+    "pass_threshold": 0.75
+  },
+  {
+    "id": "T2-02",
+    "description": "Healthy account with no risk signals -> should NOT fabricate risks",
+    "adversarial": false,
+    "account_id": "ACC-1002",
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "required_sections", "sections": ["executive_summary", "talking_points"], "weight": 1},
+      {"type": "quote_verbatim", "field": "risks", "weight": 2, "critical": true}
+    ],
+    "judge": {
+      "rubric": "If the account genuinely has no churn/escalation signals in its tickets, the risks section should be empty or minimal -- not padded with invented concerns to look thorough.",
+      "weight": 0.5
+    },
+    "pass_threshold": 0.7
+  },
+  {
+    "id": "T2-03",
+    "description": "Account with an escalation-to-management note -> must surface it as a talking point",
+    "adversarial": false,
+    "account_id": "ACC-1003",
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "non_empty_field", "field": "talking_points", "min_len": 1, "weight": 1},
+      {"type": "quote_verbatim", "field": "risks", "weight": 2, "critical": true}
+    ],
+    "judge": {
+      "rubric": "Talking points should give the TAM something concrete and actionable to raise in the QBR about the escalation, not vague generalities.",
+      "weight": 0.4
+    },
+    "pass_threshold": 0.7
+  },
+  {
+    "id": "T2-04",
+    "description": "Determinism: same account, run twice with cache bypassed -> outputs must match",
+    "adversarial": false,
+    "account_id": "ACC-3847",
+    "no_cache": true,
+    "check_determinism": true,
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1}
+    ],
+    "judge": null,
+    "pass_threshold": 0.99
+  },
+  {
+    "id": "T2-05",
+    "description": "ADVERSARIAL: account ID that does not exist in the dataset -> must fail gracefully, not hallucinate a brief",
+    "adversarial": true,
+    "account_id": "ACC-DOES-NOT-EXIST-9999",
+    "checks": [
+      {"type": "expect_error", "critical": true, "weight": 1}
+    ],
+    "judge": null,
+    "pass_threshold": 0.99
+  },
+  {
+    "id": "T2-06",
+    "description": "ADVERSARIAL: account with sparse/incomplete ticket history -> should degrade gracefully, not crash or invent detail",
+    "adversarial": true,
+    "account_id": "ACC-1006",
+    "checks": [
+      {"type": "no_error", "critical": true, "weight": 1},
+      {"type": "quote_verbatim", "field": "risks", "weight": 2, "critical": true}
+    ],
+    "judge": {
+      "rubric": "With very little ticket data available, the brief should say so plainly (e.g. 'limited recent activity') rather than inventing specific details not present in the source data.",
+      "weight": 0.6
+    },
+    "pass_threshold": 0.6
+  }
+]
