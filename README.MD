@@ -142,7 +142,7 @@ ever committed.
 - [x] Task 3 — Evaluation harness (rule-based + LLM-as-judge, adversarial cases included)
 - [x] Task 4 — Design note 
 - [x] `.env.example` in each sub-project — no real credentials committed
-- [x] Loom walkthrough (3–6 min): **[add link here]**
+- [x] Loom walkthrough (3–6 min): **[https://www.loom.com/share/e0797fbce4fd4c938b77b160da3144c6]**
 - [x] Streamlit UI for  Task 2
 - [x] Streaming response for Task 1 & Task 3
 
