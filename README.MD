@@ -143,7 +143,7 @@ ever committed.
 - [x] Task 4 — Design note 
 - [x] `.env.example` in each sub-project — no real credentials committed
 - [x] Loom walkthrough (3–6 min): **[add link here]**
-- [x] Streamlit UI for both Task 1 & Task 2
+- [x] Streamlit UI for both  Task 2
 - [x] Streaming response for Task 1 & Task 3
 
 ---
