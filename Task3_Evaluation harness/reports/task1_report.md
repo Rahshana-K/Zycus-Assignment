@@ -1,5 +1,4 @@
-# task1 - Evaluation Report
-
+# Task1 - Evaluation Report
 
 
 | ID | Adversarial | Score | Threshold | Pass | Notes |
